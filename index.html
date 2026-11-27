@@ -816,9 +816,77 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  // ACCESS PASSWORDS
-  const ADMIN_PASSWORD = "RR@CET_Civil@2026";
-  const FACULTY_PASSWORD = "CET_Civil@2026";
+  // SHA-256 HASHED PASSWORDS (Plain text is not stored in source code)
+  const ADMIN_PASS_HASH = "e7992817f6a7775f44196303819d26f863b8170253b60d9d5f94c51e5b521163";
+  const FACULTY_PASS_HASH = "5d38951549984481674d628c11258e7e4f8786d57c0b7485739b694401207510";
+
+  // SHA-256 Helper (Works over HTTPS via WebCrypto and falls back gracefully on file://)
+  async function sha256(ascii) {
+    if (window.crypto && window.crypto.subtle) {
+      const msgBuffer = new TextEncoder().encode(ascii);
+      const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    // Pure JS fallback for non-HTTPS local file testing
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const mathPow = Math.pow;
+    const maxWord = mathPow(2, 32);
+    let result = '';
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    let hash = sha256.h = sha256.h || [];
+    const k = sha256.k = sha256.k || [];
+    let primeCounter = k.length;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16);
+      const oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
 
   let activeAssessment = null;
   let activeToken = "";
@@ -849,14 +917,17 @@
     }
   }
 
-  /* --- 1. ADMIN LOGIN --- */
-  function showAdminLoginModal() {
+  /* --- 1. ADMIN LOGIN (SHA-256) --- */
+  async function showAdminLoginModal() {
     let pass = prompt("Enter Master Admin Password:");
-    if (pass === ADMIN_PASSWORD) {
+    if (pass === null) return;
+
+    const hashedInput = await sha256(pass);
+    if (hashedInput === ADMIN_PASS_HASH) {
       currentMode = "ADMIN";
       loadAdminTokenOverview();
       showView('admin-dashboard-view');
-    } else if (pass !== null) {
+    } else {
       alert("Incorrect Password!");
     }
   }
@@ -1024,13 +1095,16 @@
     }
   }
 
-  /* --- 4. FACULTY LOGIN & DASHBOARD ACTIONS --- */
-  function showFacultyLoginModal() {
+  /* --- 4. FACULTY LOGIN (SHA-256) & DASHBOARD ACTIONS --- */
+  async function showFacultyLoginModal() {
     let pass = prompt("Enter Faculty Access Password:");
-    if (pass === FACULTY_PASSWORD) {
+    if (pass === null) return;
+
+    const hashedInput = await sha256(pass);
+    if (hashedInput === FACULTY_PASS_HASH) {
       currentMode = "FACULTY";
       showView('faculty-dashboard-view');
-    } else if (pass !== null) {
+    } else {
       alert("Incorrect Access Password!");
     }
   }
@@ -1219,7 +1293,6 @@
         let parsedQuestions = [];
         let sectionSet = new Set();
 
-        // Start from row 1 to skip header row
         for (let i = 1; i < rows.length; i++) {
           let r = rows[i];
           if (!r || r.length === 0) continue;
@@ -1232,7 +1305,6 @@
           let optD = (r[6] !== undefined && r[6] !== null) ? String(r[6]).trim() : "";
           let ansRaw = (r[7] !== undefined && r[7] !== null) ? String(r[7]).trim().toUpperCase() : "A";
 
-          // Skip completely blank trailing rows
           if (!qText && !optA && !optB && !optC && !optD) continue;
 
           if (secLabel) sectionSet.add(secLabel);
@@ -1256,7 +1328,6 @@
           return;
         }
 
-        // Automatically synchronize Section Count & Questions per Section with uploaded Excel
         let detectedSections = sectionSet.size > 0 ? sectionSet.size : 1;
         let detectedQnsPerSec = Math.ceil(parsedQuestions.length / detectedSections);
 
@@ -1670,11 +1741,14 @@
     }).catch(err => alert("Error loading leaderboard: " + err.message));
   }
 
-  /* --- EXCEL DOWNLOAD WITH PASSWORD & TOP METADATA --- */
-  function downloadLeaderboardExcel() {
+  /* --- EXCEL DOWNLOAD WITH SHA-256 PASSWORD & TOP METADATA --- */
+  async function downloadLeaderboardExcel() {
     let pass = prompt("Enter Faculty Password to Download Leaderboard Excel:");
-    if (pass !== FACULTY_PASSWORD && pass !== ADMIN_PASSWORD) {
-      if (pass !== null) alert("Incorrect Password! Access Denied.");
+    if (pass === null) return;
+
+    const hashedInput = await sha256(pass);
+    if (hashedInput !== FACULTY_PASS_HASH && hashedInput !== ADMIN_PASS_HASH) {
+      alert("Incorrect Password! Access Denied.");
       return;
     }
 
@@ -1726,4 +1800,3 @@
 
 </body>
 </html>
-
