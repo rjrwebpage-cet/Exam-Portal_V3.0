@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Online Assessment Portal</title>
+
+  <!-- Typography: Fraunces + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- SheetJS (xlsx) Library for Excel Generation & Parsing -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -14,60 +19,109 @@
 
   <style>
     :root {
-      --primary: #1a73e8;
-      --primary-dark: #1557b0;
-      --bg: #f8f9fa;
+      --navy: #162b4d;
+      --navy-mid: #1e3a6e;
+      --cobalt: #2563eb;
+      --cobalt-hover: #1d4ed8;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --crimson: #dc2626;
+      --crimson-hover: #b91c1c;
+      --slate-btn: #334155;
+      --slate-btn-hover: #1e293b;
+      --bg-page: #e9eff7;
       --card-bg: #ffffff;
-      --text: #202124;
-      --text-muted: #5f6368;
-      --border: #dadce0;
-      --danger: #d93025;
-      --success: #188038;
-      --accent: #e8f0fe;
-      --warning: #f2994a;
+      --surface-tint: #f4f7fc;
+      --text: #132033;
+      --text-muted: #4b5a70;
+      --border: #cfd9e6;
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, #e3ecf7 0%, #eef3fa 50%, #e4eef6 100%);
+      background-attachment: fixed;
       color: var(--text);
       margin: 0;
-      padding: 24px 12px;
+      padding: 28px 14px;
       display: flex;
       justify-content: center;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: 880px;
+      max-width: 960px;
       background: var(--card-bg);
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      border: 1px solid var(--border);
+      padding: 0 0 36px 0;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(22, 43, 77, 0.10);
+      border: 1px solid #c7d4e5;
       box-sizing: border-box;
+      overflow: hidden;
     }
 
-    h1, h2, h3 { 
-      text-align: center; 
-      color: var(--primary-dark); 
-      margin-top: 0;
+    /* Rich Navy & Cobalt Hero Header */
+    .portal-hero {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 60%, var(--cobalt) 100%);
+      padding: 32px 32px 26px 32px;
+      text-align: center;
+      color: #ffffff;
+      border-bottom: 4px solid #f59e0b;
+      margin-bottom: 28px;
+    }
+
+    .portal-hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      color: #ffffff;
+      font-size: 1.9rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px 0;
+    }
+
+    .portal-subtitle {
+      color: #dbeafe;
+      font-size: 0.92rem;
+      font-weight: 400;
+      margin: 0 0 14px 0;
+    }
+
+    .inner-body {
+      padding: 0 32px;
     }
 
     h2 {
-      font-size: 1.5rem;
+      font-family: 'Fraunces', Georgia, serif;
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-top: 0;
       margin-bottom: 24px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #dbeafe;
+    }
+
+    h3 {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 8px;
     }
 
     .menu-rows {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 520px;
-      margin: 25px auto 0 auto;
+      max-width: 500px;
+      margin: 26px auto 12px auto;
     }
 
     .button-row {
@@ -76,44 +130,55 @@
       justify-content: center;
     }
 
+    /* High-Contrast Solid Buttons (Always Visible) */
     .button-row button, .btn {
       flex: 1;
-      padding: 14px 20px;
-      font-size: 15px;
+      padding: 13px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
       font-weight: 600;
       border-radius: 8px;
-      border: none;
-      color: white;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #ffffff !important;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+      box-shadow: 0 2px 6px rgba(19, 32, 51, 0.12);
+      text-align: center;
+    }
+
+    .button-row button:hover, .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(19, 32, 51, 0.18);
     }
 
     .button-row button:active, .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.99);
     }
 
-    .btn-primary { background-color: var(--primary); }
-    .btn-primary:hover { background-color: var(--primary-dark); }
-    
-    .btn-danger { background-color: var(--danger); }
-    .btn-danger:hover { background-color: #b3261e; }
-    
-    .btn-success { background-color: var(--success); }
-    .btn-success:hover { background-color: #13652b; }
-    
-    .btn-warning { background-color: var(--warning); }
-    .btn-warning:hover { background-color: #d88033; }
+    .btn-primary { background-color: var(--cobalt); }
+    .btn-primary:hover { background-color: var(--cobalt-hover); }
 
-    .btn-secondary { background-color: #5f6368; }
-    .btn-secondary:hover { background-color: #474a4d; }
+    .btn-navy { background-color: var(--navy); }
+    .btn-navy:hover { background-color: var(--navy-mid); }
+
+    .btn-danger { background-color: var(--crimson); }
+    .btn-danger:hover { background-color: var(--crimson-hover); }
+
+    .btn-success { background-color: var(--teal); }
+    .btn-success:hover { background-color: var(--teal-hover); }
+
+    .btn-warning { background-color: var(--amber); }
+    .btn-warning:hover { background-color: var(--amber-hover); }
+
+    .btn-secondary { background-color: var(--slate-btn); }
+    .btn-secondary:hover { background-color: var(--slate-btn-hover); }
 
     .view { display: none; }
     .active { display: block; }
 
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 16px;
       margin: 20px 0;
     }
@@ -121,27 +186,35 @@
     .dashboard-card {
       background: #ffffff;
       border: 1px solid var(--border);
+      border-top: 4px solid var(--cobalt);
       border-radius: 10px;
       padding: 20px;
       text-align: center;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      box-shadow: 0 2px 8px rgba(22, 43, 77, 0.04);
+    }
+
+    .dashboard-card:nth-child(even) {
+      border-top-color: var(--teal);
     }
 
     .dashboard-card:hover {
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.1);
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(22, 43, 77, 0.09);
     }
 
     .dashboard-card h3 {
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 10px;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
     }
 
     .dashboard-card p {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-bottom: 16px;
+      line-height: 1.45;
     }
 
     .table-wrapper {
@@ -149,11 +222,13 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
     .overview-container {
-      background: #fafafa;
-      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      border: 1px solid #bfdbfe;
       border-radius: 10px;
       padding: 20px;
       margin-bottom: 24px;
@@ -163,38 +238,57 @@
       width: 100%;
       border-collapse: collapse;
       background: #ffffff;
+      font-variant-numeric: tabular-nums;
     }
 
     .overview-table th, .overview-table td,
     .leaderboard-table th, .leaderboard-table td {
-      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #e2e8f0;
       padding: 10px 12px;
       text-align: left;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: nowrap;
     }
 
     .overview-table th, .leaderboard-table th {
-      background-color: var(--accent);
-      color: var(--primary-dark);
-      font-weight: 700;
+      background-color: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .overview-table tbody tr:nth-child(even),
+    .leaderboard-table tbody tr:nth-child(even) {
+      background-color: #f8fafd;
+    }
+
+    .overview-table tbody tr:hover,
+    .leaderboard-table tbody tr:hover {
+      background-color: #eff6ff;
     }
 
     .badge-active {
-      color: var(--success);
-      font-weight: bold;
-      background: #e6f4ea;
-      padding: 4px 8px;
-      border-radius: 4px;
+      color: #065f46;
+      font-weight: 600;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
       display: inline-block;
     }
 
     .badge-disabled {
-      color: var(--danger);
-      font-weight: bold;
-      background: #fce8e6;
-      padding: 4px 8px;
-      border-radius: 4px;
+      color: #991b1b;
+      font-weight: 600;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
       display: inline-block;
     }
 
@@ -216,29 +310,31 @@
       display: block; 
       margin-bottom: 6px; 
       font-weight: 600; 
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.87rem;
+      color: var(--navy);
     }
 
     input[type="text"], input[type="number"], select {
       width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
       font-size: 14px;
-      background-color: #fcfcfc;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
       box-sizing: border-box;
-      transition: border-color 0.2s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input[type="text"]:focus, input[type="number"]:focus, select:focus {
       outline: none;
-      border-color: var(--primary);
-      background-color: #fff;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .field-note {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 4px;
       margin-bottom: 0;
@@ -246,13 +342,13 @@
 
     .status-badge {
       text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 5px 15px;
+      font-size: 12px;
       font-weight: 600;
-      background: #e6f4ea;
-      color: var(--success);
-      border-radius: 20px;
-      margin-bottom: 20px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      border-radius: 999px;
       display: inline-block;
     }
 
@@ -264,20 +360,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--accent);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--cobalt);
+      color: var(--navy);
       padding: 16px 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 24px;
-      font-weight: bold;
+      font-weight: 700;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .timer-box {
-      font-size: 1.1rem;
-      color: var(--danger);
-      background: #fce8e6;
+      font-size: 1.05rem;
+      color: #991b1b;
+      background: #fee2e2;
       padding: 6px 14px;
-      border-radius: 6px;
-      border: 1px solid #f5c2c7;
+      border-radius: 7px;
+      border: 1px solid #fca5a5;
+      font-variant-numeric: tabular-nums;
     }
 
     .options-container {
@@ -290,26 +392,34 @@
     .option-btn {
       background: #ffffff;
       color: var(--text);
-      border: 2px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       text-align: left;
       padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
       font-size: 15px;
+      font-weight: 500;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .option-btn:hover { background: var(--accent); border-color: var(--primary); }
-    .option-btn.selected { background: #d2e3fc; border-color: var(--primary); font-weight: bold; }
+    .option-btn:hover { background: #eff6ff; border-color: var(--cobalt); }
+    .option-btn.selected {
+      background: #dbeafe;
+      border-color: var(--cobalt);
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+    }
 
     .token-display {
-      background: #e6f4ea;
-      border: 2px dashed var(--success);
-      padding: 16px;
+      background: #ecfdf5;
+      border: 2px dashed var(--teal);
+      padding: 18px;
       text-align: center;
       font-size: 1.2rem;
-      font-weight: bold;
-      color: var(--success);
+      font-weight: 700;
+      color: #065f46;
       margin: 20px 0;
       border-radius: 8px;
     }
@@ -318,6 +428,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .result-table th, .result-table td {
@@ -326,7 +437,13 @@
       text-align: center;
     }
 
-    .result-table th { background-color: #f1f3f4; }
+    .result-table th {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
     #leaderboard-export-area {
       padding: 24px;
@@ -336,46 +453,64 @@
     }
     
     .student-details-card {
-      background: #f8f9fa;
-      padding: 18px;
-      border-radius: 8px;
+      background: #eff6ff;
+      padding: 18px 20px;
+      border-radius: 10px;
       margin-bottom: 20px;
-      border: 1px solid var(--border);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--cobalt);
     }
 
     .student-details-card p {
       margin: 6px 0;
+      color: var(--text);
+      font-size: 0.92rem;
     }
 
     .panel-box {
       border: 1px solid var(--border);
-      background: #fafafa;
+      background: var(--surface-tint);
       padding: 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 20px;
     }
 
-    .excel-upload-box {
-      background: #e6f4ea;
-      border: 1px dashed var(--success);
-      padding: 16px 20px;
+    .question-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--cobalt);
+      background: #ffffff;
+      padding: 20px;
       border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(22, 43, 77, 0.03);
+    }
+
+    .question-card:nth-child(even) {
+      border-left-color: var(--teal);
+    }
+
+    .excel-upload-box {
+      background: #f0fdfa;
+      border: 1.5px dashed var(--teal);
+      padding: 18px 20px;
+      border-radius: 10px;
       margin-bottom: 24px;
     }
 
     .excel-actions-flex {
       display: flex;
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
       align-items: center;
     }
 
     .token-load-box {
-      background: var(--accent);
-      border: 1px dashed var(--primary);
-      padding: 16px 20px;
-      border-radius: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--cobalt);
+      padding: 18px 20px;
+      border-radius: 10px;
       margin-bottom: 24px;
     }
 
@@ -384,38 +519,47 @@
       gap: 12px;
       margin-top: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .token-input-flex input {
       flex: 1;
+      min-width: 180px;
     }
 
     .token-input-flex button {
-      padding: 11px 18px;
+      padding: 10px 18px;
       white-space: nowrap;
-      font-size: 14px;
+      font-size: 13.5px;
+      flex: unset;
     }
 
     .rank-badge {
-      font-weight: bold;
+      font-weight: 700;
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--accent);
-      color: var(--primary-dark);
+      background: #dbeafe;
+      color: var(--navy);
     }
 
-    .rank-1 { background: #ffd700; color: #000; }
-    .rank-2 { background: #c0c0c0; color: #000; }
-    .rank-3 { background: #cd7f32; color: #fff; }
+    .rank-1 { background: #f59e0b; color: #ffffff; }
+    .rank-2 { background: #64748b; color: #ffffff; }
+    .rank-3 { background: #b45309; color: #ffffff; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .form-row {
         flex-direction: column;
         gap: 0;
+      }
+      .inner-body {
+        padding: 0 16px;
+      }
+      .portal-hero h1 {
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -423,394 +567,398 @@
 <body>
 
 <div class="container">
-  <h1 id="portal-title">Online Assessment Portal</h1>
-  <div class="header-badge-container">
-    <div id="sync-status" class="status-badge">✓ Connected to Firebase (Live Sync Active)</div>
-  </div>
-
-  <!-- MAIN MENU MODE SELECTION -->
-  <div id="initial-view" class="view active">
-    <h2>Select Access Mode</h2>
-    
-    <div class="menu-rows">
-      <div class="button-row">
-        <button class="btn-danger" onclick="showAdminLoginModal()">Admin Login</button>
-        <button class="btn-secondary" onclick="showFacultyLoginModal()">Faculty Login</button>
-      </div>
-
-      <div class="button-row">
-        <button class="btn-primary" onclick="showStudentTokenModal()">Student Login</button>
-      </div>
-
-      <div class="button-row">
-        <button class="btn-warning" onclick="promptAndShowLeaderboard()">🏆 View Leaderboard</button>
-      </div>
+  <div class="portal-hero">
+    <h1 id="portal-title">Online Assessment Portal</h1>
+    <p class="portal-subtitle">Timed Multiple-Choice Examination &amp; Live Leaderboard System</p>
+    <div class="header-badge-container">
+      <div id="sync-status" class="status-badge">✓ Connected to Firebase (Live Sync Active)</div>
     </div>
   </div>
 
-  <!-- LEADERBOARD VIEW -->
-  <div id="leaderboard-view" class="view">
-    <div id="leaderboard-export-area">
-      <h2 id="lb-exam-title">Assessment Leaderboard</h2>
-      <div class="student-details-card" style="margin-bottom: 15px;">
-        <p><strong>Token:</strong> <span id="lb-token-display" style="color:var(--primary); font-weight:bold;">-</span></p>
-        <p><strong>Faculty Evaluator:</strong> <span id="lb-faculty-display">-</span></p>
-        <p><strong>Department:</strong> <span id="lb-dept-display">-</span></p>
-        <p><strong>Total Participants:</strong> <span id="lb-total-students">0</span></p>
-      </div>
-
-      <div class="table-wrapper">
-        <table class="leaderboard-table" id="main-leaderboard-table">
-          <thead>
-            <tr id="lb-table-header">
-              <th>Rank</th>
-              <th>Roll No</th>
-              <th>Student Name</th>
-              <th>Attempt Time</th>
-              <th>Total Score</th>
-            </tr>
-          </thead>
-          <tbody id="lb-table-body">
-            <tr>
-              <td colspan="5" style="text-align:center; color: var(--text-muted);">Loading leaderboard...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <button class="btn btn-success" style="padding: 12px 20px;" onclick="downloadLeaderboardExcel()">📊 Download Excel</button>
-      <button class="btn btn-secondary" style="padding: 12px 20px;" onclick="showView('initial-view')">Back to Menu</button>
-    </div>
-  </div>
-
-  <!-- STUDENT DETAILS FORM -->
-  <div id="student-login-view" class="view">
-    <h2>Student Registration</h2>
-    <div class="student-details-card">
-      <p><strong>Assessment Title:</strong> <span id="active-exam-label" style="color:var(--primary); font-weight:bold;">-</span></p>
-      <p><strong>Faculty Evaluator:</strong> <span id="active-faculty-label" style="color:var(--text); font-weight:bold;">-</span></p>
-      <hr style="border: none; border-top: 1px solid var(--border); margin: 12px 0;">
+  <div class="inner-body">
+    <!-- MAIN MENU MODE SELECTION -->
+    <div id="initial-view" class="view active">
+      <h2>Select Access Mode</h2>
       
-      <div class="form-group">
-        <label>Full Name:</label>
-        <input type="text" id="stud-name" placeholder="Enter student's full name">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Department:</label>
-          <input type="text" id="stud-dept" placeholder="e.g. Civil Engineering">
+      <div class="menu-rows">
+        <div class="button-row">
+          <button class="btn-navy" onclick="showAdminLoginModal()">Admin Login</button>
+          <button class="btn-success" onclick="showFacultyLoginModal()">Faculty Login</button>
         </div>
-        <div class="form-group">
-          <label>Semester:</label>
-          <input type="text" id="stud-sem" placeholder="e.g. S6">
+
+        <div class="button-row">
+          <button class="btn-primary" onclick="showStudentTokenModal()">Student Login</button>
         </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Class No:</label>
-          <input type="text" id="stud-class-num" placeholder="e.g. C1">
-        </div>
-        <div class="form-group">
-          <label>Roll No:</label>
-          <input type="text" id="stud-roll-num" placeholder="e.g. 24">
+
+        <div class="button-row">
+          <button class="btn-warning" onclick="promptAndShowLeaderboard()">🏆 View Leaderboard</button>
         </div>
       </div>
     </div>
-    <div style="text-align: center; display: flex; gap: 12px; justify-content: center;">
-      <button class="btn btn-success" style="padding: 12px 28px;" onclick="validateAndStartExam()">Start Assessment</button>
-      <button class="btn btn-secondary" style="padding: 12px 28px;" onclick="showView('initial-view')">Back</button>
-    </div>
-  </div>
 
-  <!-- ADMIN CONTROL PANEL -->
-  <div id="admin-dashboard-view" class="view">
-    <h2>Admin Control Panel</h2>
-
-    <div class="overview-container">
-      <h3 style="margin-bottom: 8px;">Database Tokens Summary</h3>
-      <div class="table-wrapper">
-        <table class="overview-table">
-          <thead>
-            <tr>
-              <th>Token</th>
-              <th>Faculty Name</th>
-              <th>Department</th>
-              <th>Assessment Title</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="admin-tokens-table-body">
-            <tr>
-              <td colspan="5" style="text-align:center; color: var(--text-muted);">Fetching token data...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    
-    <div class="dashboard-grid">
-      <div class="dashboard-card">
-        <h3>1) Create New Token</h3>
-        <p>Build and configure a new assessment token.</p>
-        <button class="btn btn-primary" style="width: 100%;" onclick="adminCreateNewToken()">+ Create Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>2) Modify Token Data</h3>
-        <p>Fetch and edit questions or token configuration.</p>
-        <button class="btn btn-primary" style="width: 100%;" onclick="adminModifyTokenData()">Modify Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>3) Disable Single Token</h3>
-        <p>Pause student logins for a specific token.</p>
-        <button class="btn btn-warning" style="width: 100%;" onclick="adminDisableSingleToken()">Disable Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>4) Reactivate Single Token</h3>
-        <p>Re-enable access for a disabled token.</p>
-        <button class="btn btn-success" style="width: 100%;" onclick="adminReactivateSingleToken()">Reactivate Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>5) Clear Leaderboard Data</h3>
-        <p>Reset and erase all student score submissions for a token.</p>
-        <button class="btn btn-warning" style="width: 100%;" onclick="clearLeaderboardData()">Clear Leaderboard</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>6) Delete Single Token</h3>
-        <p>Permanently erase a specific token from database.</p>
-        <button class="btn btn-danger" style="width: 100%;" onclick="adminDeleteToken()">Delete Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>7) Activate All Tokens</h3>
-        <p>Re-enable access for all assessment tokens at once.</p>
-        <button class="btn btn-success" style="width: 100%;" onclick="adminActivateAllTokens()">Activate All</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>8) Deactivate All Tokens</h3>
-        <p>Disable student access across all tokens in the database.</p>
-        <button class="btn btn-warning" style="width: 100%;" onclick="adminDeactivateAllTokens()">Deactivate All</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>9) Delete All Tokens</h3>
-        <p>Permanently remove every assessment token from database.</p>
-        <button class="btn btn-danger" style="width: 100%;" onclick="adminDeleteAllTokens()">Delete All Tokens</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>10) Download Questions</h3>
-        <p>Export all MCQs and answer keys of a token to Excel.</p>
-        <button class="btn btn-success" style="width: 100%;" onclick="downloadTokenQuestionsExcel()">📥 Download Qns Excel</button>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 25px;">
-      <button class="btn btn-secondary" style="padding: 10px 24px;" onclick="showView('initial-view')">Exit Admin Panel</button>
-    </div>
-  </div>
-
-  <!-- FACULTY CONTROL PANEL -->
-  <div id="faculty-dashboard-view" class="view">
-    <h2>Faculty Control Panel</h2>
-    
-    <div class="dashboard-grid">
-      <div class="dashboard-card">
-        <h3>1) Add Question</h3>
-        <p>Create a new assessment token and build questions.</p>
-        <button class="btn btn-primary" style="width: 100%;" onclick="facultyAddQuestions()">Add Question / Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>2) Modify Question</h3>
-        <p>Fetch and edit questions or assessment details for a token.</p>
-        <button class="btn btn-primary" style="width: 100%;" onclick="facultyModifyQuestions()">Modify Question</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>3) Disable Token</h3>
-        <p>Temporarily pause student access for an active assessment token.</p>
-        <button class="btn btn-warning" style="width: 100%;" onclick="facultyDisableToken()">Temporarily Disable</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>4) Reactivate Token</h3>
-        <p>Re-enable student access for a temporarily disabled token.</p>
-        <button class="btn btn-success" style="width: 100%;" onclick="facultyReactivateToken()">Reactivate Token</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>5) Clear Leaderboard Data</h3>
-        <p>Reset and erase student attempt history for a specific token.</p>
-        <button class="btn btn-danger" style="width: 100%;" onclick="clearLeaderboardData()">Clear Leaderboard</button>
-      </div>
-
-      <div class="dashboard-card">
-        <h3>6) Download Questions</h3>
-        <p>Export all MCQs and answer keys of a token to Excel.</p>
-        <button class="btn btn-success" style="width: 100%;" onclick="downloadTokenQuestionsExcel()">📥 Download Qns Excel</button>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 25px;">
-      <button class="btn btn-secondary" style="padding: 10px 24px;" onclick="showView('initial-view')">Exit Faculty Panel</button>
-    </div>
-  </div>
-
-  <!-- FACULTY / ASSESSMENT CREATOR & EDITOR -->
-  <div id="guest-view" class="view">
-    <h2 id="assessment-editor-title">Faculty Assessment Management</h2>
-    
-    <div class="token-load-box" id="admin-token-search-box" style="display:none;">
-      <label for="existing-token-input" style="color: var(--primary-dark); font-weight: 700;">Search & Load Existing Token Data:</label>
-      <div class="token-input-flex">
-        <input type="text" id="existing-token-input" placeholder="Enter Token (e.g., CET1234)">
-        <button class="btn btn-primary" onclick="loadExistingTokenData()">Fetch Token</button>
-        <button class="btn btn-secondary" onclick="resetGuestForm()">Clear / New</button>
-      </div>
-      <div id="token-mode-indicator" style="font-size: 0.85rem; margin-top: 10px; font-weight: bold; color: var(--success);">
-        Mode: Creating New Assessment Token
-      </div>
-    </div>
-
-    <div class="panel-box">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Faculty / Evaluator Name:</label>
-          <input type="text" id="guest-faculty-name" placeholder="Dr. AARAA">
+    <!-- LEADERBOARD VIEW -->
+    <div id="leaderboard-view" class="view">
+      <div id="leaderboard-export-area">
+        <h2 id="lb-exam-title">Assessment Leaderboard</h2>
+        <div class="student-details-card" style="margin-bottom: 15px;">
+          <p><strong>Token:</strong> <span id="lb-token-display" style="color:var(--cobalt); font-weight:700;">-</span></p>
+          <p><strong>Faculty Evaluator:</strong> <span id="lb-faculty-display">-</span></p>
+          <p><strong>Department:</strong> <span id="lb-dept-display">-</span></p>
+          <p><strong>Total Participants:</strong> <span id="lb-total-students">0</span></p>
         </div>
-        <div class="form-group">
-          <label>Department Name:</label>
-          <input type="text" id="guest-faculty-dept" placeholder="e.g. Civil Engineering">
+
+        <div class="table-wrapper">
+          <table class="leaderboard-table" id="main-leaderboard-table">
+            <thead>
+              <tr id="lb-table-header">
+                <th>Rank</th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Attempt Time</th>
+                <th>Total Score</th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body">
+              <tr>
+                <td colspan="5" style="text-align:center; color: var(--text-muted);">Loading leaderboard...</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label>Assessment Title:</label>
-          <input type="text" id="guest-exam-title" placeholder="e.g. Civil Engineering Mid-Term">
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>Number of Sections:</label>
-          <input type="number" id="guest-sec-count" value="2" min="1" max="10" onchange="buildGuestQuestionInputs()">
-        </div>
-        <div class="form-group">
-          <label>Questions per Section:</label>
-          <input type="number" id="guest-qns-per-sec" value="2" min="1" max="20" onchange="buildGuestQuestionInputs()">
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>Time per Question (Seconds):</label>
-          <input type="number" id="guest-time-per-qn" value="15" min="5" max="300" placeholder="15">
-        </div>
-        <div class="form-group">
-          <label>Marks per Question:</label>
-          <input type="number" id="guest-marks-per-qn" value="1" min="1" max="100" placeholder="1">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Google Drive / WhatsApp Link (Optional):</label>
-        <input type="text" id="guest-drive-url" placeholder="https://drive.google.com/... or https://wa.me/...">
-        <p class="field-note"><strong>Note:</strong> This field is optional. Enter a link only if student scorecards should be submitted or sent to this destination.</p>
+      <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-success" style="padding: 12px 22px;" onclick="downloadLeaderboardExcel()">📊 Download Excel</button>
+        <button class="btn btn-secondary" style="padding: 12px 22px;" onclick="showView('initial-view')">Back to Menu</button>
       </div>
     </div>
 
-    <!-- BULK EXCEL TEMPLATE & UPLOAD SECTION -->
-    <div class="excel-upload-box">
-      <label style="color: var(--success); font-weight: 700; margin-bottom: 4px;">Bulk Question Entry via Excel (Optional):</label>
-      <p class="field-note" style="margin-bottom: 12px;">
-        1. Set your <strong>Number of Sections</strong> and <strong>Questions per Section</strong> above.<br>
-        2. Download the Excel template, fill in the questions/options/correct choice (A, B, C, or D), and upload it back to auto-populate all questions.
-      </p>
-      <div class="excel-actions-flex">
-        <button type="button" class="btn btn-success" style="flex: unset; padding: 11px 18px; font-size: 14px;" onclick="downloadQuestionExcelTemplate()">📥 Download Excel Template</button>
-        
-        <input type="file" id="excel-qn-upload-input" accept=".xlsx, .xls" style="display: none;" onchange="handleQuestionExcelUpload(event)">
-        <button type="button" class="btn btn-primary" style="flex: unset; padding: 11px 18px; font-size: 14px;" onclick="document.getElementById('excel-qn-upload-input').click()">📤 Upload Filled Excel</button>
-      </div>
-      <div id="excel-upload-status" style="font-size: 0.85rem; margin-top: 8px; font-weight: 600; color: var(--primary-dark);"></div>
-    </div>
-
-    <h3>Configure Questions</h3>
-    <div id="guest-questions-container"></div>
-
-    <div id="token-result-box" style="display:none;" class="token-display">
-      Generated / Active Access Token: <span id="generated-token-num"></span>
-    </div>
-
-    <div style="text-align: center; display: flex; gap: 12px; justify-content: center; margin-top:20px;">
-      <button class="btn btn-success" style="padding: 12px 24px;" id="save-token-btn" onclick="generateGuestAssessmentToken()">Generate & Save Token</button>
-      <button class="btn btn-secondary" style="padding: 12px 24px;" onclick="exitEditorView()">Exit Panel</button>
-    </div>
-  </div>
-
-  <!-- EXAM EXECUTION -->
-  <div id="exam-view" class="view">
-    <div class="exam-header">
-      <div>
-        <span id="exam-sec-title">Section 1</span> | 
-        <span id="exam-qn-num">Question 1</span>
-      </div>
-      <div class="timer-box">Time Remaining: <span id="timer">15</span>s</div>
-    </div>
-
-    <div id="qn-container">
-      <h3 id="qn-text" style="text-align: left; color: var(--text);">Question statement loading...</h3>
-      <div class="options-container" id="options-box"></div>
-    </div>
-
-    <div style="text-align: right; margin-top: 20px;">
-      <button id="next-btn" class="btn btn-primary" style="padding: 12px 24px;" onclick="nextQuestion()">Next Question &raquo;</button>
-      <button id="eval-btn" class="btn btn-success" style="display:none; padding: 12px 24px;" onclick="evaluateExam()">Submit Assessment</button>
-    </div>
-  </div>
-
-  <!-- RESULT SCREEN -->
-  <div id="result-view" class="view">
-    <div>
-      <h1 id="result-exam-title">Assessment Report</h1>
+    <!-- STUDENT DETAILS FORM -->
+    <div id="student-login-view" class="view">
+      <h2>Student Registration</h2>
       <div class="student-details-card">
-        <p><strong>Student Name:</strong> <span id="res-stud-name">-</span></p>
-        <p><strong>Faculty Evaluator:</strong> <span id="res-faculty-name" style="color:var(--primary); font-weight:bold;">-</span></p>
-        <p><strong>Department:</strong> <span id="res-stud-dept">-</span> | <strong>Semester:</strong> <span id="res-stud-sem">-</span></p>
-        <p><strong>Class No:</strong> <span id="res-stud-class-num">-</span> | <strong>Roll No:</strong> <span id="res-stud-roll-num">-</span></p>
-        <p><strong>Assessment Mode / Token:</strong> <span id="res-token">-</span></p>
+        <p><strong>Assessment Title:</strong> <span id="active-exam-label" style="color:var(--cobalt); font-weight:700;">-</span></p>
+        <p><strong>Faculty Evaluator:</strong> <span id="active-faculty-label" style="color:var(--text); font-weight:700;">-</span></p>
+        <hr style="border: none; border-top: 1px solid #bfdbfe; margin: 12px 0;">
+        
+        <div class="form-group">
+          <label>Full Name:</label>
+          <input type="text" id="stud-name" placeholder="Enter student's full name">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department:</label>
+            <input type="text" id="stud-dept" placeholder="e.g. Civil Engineering">
+          </div>
+          <div class="form-group">
+            <label>Semester:</label>
+            <input type="text" id="stud-sem" placeholder="e.g. S6">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Class No:</label>
+            <input type="text" id="stud-class-num" placeholder="e.g. C1">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Roll No:</label>
+            <input type="text" id="stud-roll-num" placeholder="e.g. 24">
+          </div>
+        </div>
       </div>
-
-      <h3 id="total-score-display" style="font-size: 1.4rem; color: var(--primary-dark);">Total Score: 0</h3>
-      
-      <div class="table-wrapper">
-        <table class="result-table">
-          <thead>
-            <tr>
-              <th>Section Name</th>
-              <th>Score Obtained</th>
-              <th>Maximum Marks</th>
-            </tr>
-          </thead>
-          <tbody id="result-table-body"></tbody>
-        </table>
+      <div style="text-align: center; display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-success" style="padding: 12px 28px;" onclick="validateAndStartExam()">Start Assessment</button>
+        <button class="btn btn-secondary" style="padding: 12px 28px;" onclick="showView('initial-view')">Back</button>
       </div>
     </div>
 
-    <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center;">
-      <button class="btn btn-secondary" style="padding: 12px 24px;" onclick="showView('initial-view')">Return Home</button>
+    <!-- ADMIN CONTROL PANEL -->
+    <div id="admin-dashboard-view" class="view">
+      <h2>Admin Control Panel</h2>
+
+      <div class="overview-container">
+        <h3 style="margin-bottom: 8px;">Database Tokens Summary</h3>
+        <div class="table-wrapper">
+          <table class="overview-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Faculty Name</th>
+                <th>Department</th>
+                <th>Assessment Title</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tokens-table-body">
+              <tr>
+                <td colspan="5" style="text-align:center; color: var(--text-muted);">Fetching token data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>1) Create New Token</h3>
+          <p>Build and configure a new assessment token.</p>
+          <button class="btn btn-primary" style="width: 100%;" onclick="adminCreateNewToken()">+ Create Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>2) Modify Token Data</h3>
+          <p>Fetch and edit questions or token configuration.</p>
+          <button class="btn btn-navy" style="width: 100%;" onclick="adminModifyTokenData()">Modify Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>3) Disable Single Token</h3>
+          <p>Pause student logins for a specific token.</p>
+          <button class="btn btn-warning" style="width: 100%;" onclick="adminDisableSingleToken()">Disable Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>4) Reactivate Single Token</h3>
+          <p>Re-enable access for a disabled token.</p>
+          <button class="btn btn-success" style="width: 100%;" onclick="adminReactivateSingleToken()">Reactivate Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>5) Clear Leaderboard Data</h3>
+          <p>Reset and erase all student score submissions for a token.</p>
+          <button class="btn btn-warning" style="width: 100%;" onclick="clearLeaderboardData()">Clear Leaderboard</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>6) Delete Single Token</h3>
+          <p>Permanently erase a specific token from database.</p>
+          <button class="btn btn-danger" style="width: 100%;" onclick="adminDeleteToken()">Delete Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>7) Activate All Tokens</h3>
+          <p>Re-enable access for all assessment tokens at once.</p>
+          <button class="btn btn-success" style="width: 100%;" onclick="adminActivateAllTokens()">Activate All</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>8) Deactivate All Tokens</h3>
+          <p>Disable student access across all tokens in the database.</p>
+          <button class="btn btn-warning" style="width: 100%;" onclick="adminDeactivateAllTokens()">Deactivate All</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>9) Delete All Tokens</h3>
+          <p>Permanently remove every assessment token from database.</p>
+          <button class="btn btn-danger" style="width: 100%;" onclick="adminDeleteAllTokens()">Delete All Tokens</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>10) Download Questions</h3>
+          <p>Export all MCQs and answer keys of a token to Excel.</p>
+          <button class="btn btn-navy" style="width: 100%;" onclick="downloadTokenQuestionsExcel()">📥 Download Qns Excel</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <button class="btn btn-secondary" style="padding: 11px 28px;" onclick="showView('initial-view')">Exit Admin Panel</button>
+      </div>
+    </div>
+
+    <!-- FACULTY CONTROL PANEL -->
+    <div id="faculty-dashboard-view" class="view">
+      <h2>Faculty Control Panel</h2>
+      
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>1) Add Question</h3>
+          <p>Create a new assessment token and build questions.</p>
+          <button class="btn btn-primary" style="width: 100%;" onclick="facultyAddQuestions()">Add Question / Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>2) Modify Question</h3>
+          <p>Fetch and edit questions or assessment details for a token.</p>
+          <button class="btn btn-navy" style="width: 100%;" onclick="facultyModifyQuestions()">Modify Question</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>3) Disable Token</h3>
+          <p>Temporarily pause student access for an active assessment token.</p>
+          <button class="btn btn-warning" style="width: 100%;" onclick="facultyDisableToken()">Temporarily Disable</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>4) Reactivate Token</h3>
+          <p>Re-enable student access for a temporarily disabled token.</p>
+          <button class="btn btn-success" style="width: 100%;" onclick="facultyReactivateToken()">Reactivate Token</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>5) Clear Leaderboard Data</h3>
+          <p>Reset and erase student attempt history for a specific token.</p>
+          <button class="btn btn-danger" style="width: 100%;" onclick="clearLeaderboardData()">Clear Leaderboard</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>6) Download Questions</h3>
+          <p>Export all MCQs and answer keys of a token to Excel.</p>
+          <button class="btn btn-navy" style="width: 100%;" onclick="downloadTokenQuestionsExcel()">📥 Download Qns Excel</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <button class="btn btn-secondary" style="padding: 11px 28px;" onclick="showView('initial-view')">Exit Faculty Panel</button>
+      </div>
+    </div>
+
+    <!-- FACULTY / ASSESSMENT CREATOR & EDITOR -->
+    <div id="guest-view" class="view">
+      <h2 id="assessment-editor-title">Faculty Assessment Management</h2>
+      
+      <div class="token-load-box" id="admin-token-search-box" style="display:none;">
+        <label for="existing-token-input" style="color: var(--navy); font-weight: 700;">Search &amp; Load Existing Token Data:</label>
+        <div class="token-input-flex">
+          <input type="text" id="existing-token-input" placeholder="Enter Token (e.g., CET1234)">
+          <button class="btn btn-primary" onclick="loadExistingTokenData()">Fetch Token</button>
+          <button class="btn btn-secondary" onclick="resetGuestForm()">Clear / New</button>
+        </div>
+        <div id="token-mode-indicator" style="font-size: 0.85rem; margin-top: 10px; font-weight: 700; color: var(--teal);">
+          Mode: Creating New Assessment Token
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Faculty / Evaluator Name:</label>
+            <input type="text" id="guest-faculty-name" placeholder="Dr. AARAA">
+          </div>
+          <div class="form-group">
+            <label>Department Name:</label>
+            <input type="text" id="guest-faculty-dept" placeholder="e.g. Civil Engineering">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Assessment Title:</label>
+            <input type="text" id="guest-exam-title" placeholder="e.g. Civil Engineering Mid-Term">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Number of Sections:</label>
+            <input type="number" id="guest-sec-count" value="2" min="1" max="10" onchange="buildGuestQuestionInputs()">
+          </div>
+          <div class="form-group">
+            <label>Questions per Section:</label>
+            <input type="number" id="guest-qns-per-sec" value="2" min="1" max="20" onchange="buildGuestQuestionInputs()">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Time per Question (Seconds):</label>
+            <input type="number" id="guest-time-per-qn" value="15" min="5" max="300" placeholder="15">
+          </div>
+          <div class="form-group">
+            <label>Marks per Question:</label>
+            <input type="number" id="guest-marks-per-qn" value="1" min="1" max="100" placeholder="1">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Google Drive / WhatsApp Link (Optional):</label>
+          <input type="text" id="guest-drive-url" placeholder="https://drive.google.com/... or https://wa.me/...">
+          <p class="field-note"><strong>Note:</strong> This field is optional. Enter a link only if student scorecards should be submitted or sent to this destination.</p>
+        </div>
+      </div>
+
+      <!-- BULK EXCEL TEMPLATE & UPLOAD SECTION -->
+      <div class="excel-upload-box">
+        <label style="color: var(--teal); font-weight: 700; margin-bottom: 4px;">Bulk Question Entry via Excel (Optional):</label>
+        <p class="field-note" style="margin-bottom: 12px;">
+          1. Set your <strong>Number of Sections</strong> and <strong>Questions per Section</strong> above.<br>
+          2. Download the Excel template, fill in the questions/options/correct choice (A, B, C, or D), and upload it back to auto-populate all questions.
+        </p>
+        <div class="excel-actions-flex">
+          <button type="button" class="btn btn-success" style="flex: unset; padding: 11px 18px; font-size: 13.5px;" onclick="downloadQuestionExcelTemplate()">📥 Download Excel Template</button>
+          
+          <input type="file" id="excel-qn-upload-input" accept=".xlsx, .xls" style="display: none;" onchange="handleQuestionExcelUpload(event)">
+          <button type="button" class="btn btn-primary" style="flex: unset; padding: 11px 18px; font-size: 13.5px;" onclick="document.getElementById('excel-qn-upload-input').click()">📤 Upload Filled Excel</button>
+        </div>
+        <div id="excel-upload-status" style="font-size: 0.85rem; margin-top: 8px; font-weight: 600; color: var(--navy);"></div>
+      </div>
+
+      <h3>Configure Questions</h3>
+      <div id="guest-questions-container"></div>
+
+      <div id="token-result-box" style="display:none;" class="token-display">
+        Generated / Active Access Token: <span id="generated-token-num"></span>
+      </div>
+
+      <div style="text-align: center; display: flex; gap: 12px; justify-content: center; margin-top:20px; flex-wrap: wrap;">
+        <button class="btn btn-success" style="padding: 12px 26px;" id="save-token-btn" onclick="generateGuestAssessmentToken()">Generate &amp; Save Token</button>
+        <button class="btn btn-secondary" style="padding: 12px 26px;" onclick="exitEditorView()">Exit Panel</button>
+      </div>
+    </div>
+
+    <!-- EXAM EXECUTION -->
+    <div id="exam-view" class="view">
+      <div class="exam-header">
+        <div>
+          <span id="exam-sec-title">Section 1</span> &nbsp;|&nbsp; 
+          <span id="exam-qn-num">Question 1</span>
+        </div>
+        <div class="timer-box">Time Remaining: <span id="timer">15</span>s</div>
+      </div>
+
+      <div id="qn-container">
+        <h3 id="qn-text" style="text-align: left; color: var(--text); font-size: 1.15rem;">Question statement loading...</h3>
+        <div class="options-container" id="options-box"></div>
+      </div>
+
+      <div style="text-align: right; margin-top: 20px;">
+        <button id="next-btn" class="btn btn-primary" style="padding: 12px 26px;" onclick="nextQuestion()">Next Question &raquo;</button>
+        <button id="eval-btn" class="btn btn-success" style="display:none; padding: 12px 26px;" onclick="evaluateExam()">Submit Assessment</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-view" class="view">
+      <div>
+        <h2 id="result-exam-title">Assessment Report</h2>
+        <div class="student-details-card">
+          <p><strong>Student Name:</strong> <span id="res-stud-name">-</span></p>
+          <p><strong>Faculty Evaluator:</strong> <span id="res-faculty-name" style="color:var(--cobalt); font-weight:700;">-</span></p>
+          <p><strong>Department:</strong> <span id="res-stud-dept">-</span> &nbsp;|&nbsp; <strong>Semester:</strong> <span id="res-stud-sem">-</span></p>
+          <p><strong>Class No:</strong> <span id="res-stud-class-num">-</span> &nbsp;|&nbsp; <strong>Roll No:</strong> <span id="res-stud-roll-num">-</span></p>
+          <p><strong>Assessment Mode / Token:</strong> <span id="res-token">-</span></p>
+        </div>
+
+        <h3 id="total-score-display" style="font-size: 1.35rem; color: var(--navy);">Total Score: 0</h3>
+        
+        <div class="table-wrapper">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Section Name</th>
+                <th>Score Obtained</th>
+                <th>Maximum Marks</th>
+              </tr>
+            </thead>
+            <tbody id="result-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 24px; display: flex; gap: 12px; justify-content: center;">
+        <button class="btn btn-secondary" style="padding: 12px 28px;" onclick="showView('initial-view')">Return Home</button>
+      </div>
     </div>
   </div>
-
 </div>
 
 <script>
@@ -990,7 +1138,7 @@
         tbody.appendChild(tr);
       });
     }).catch(err => {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--danger);">Error loading token summary: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--crimson);">Error loading token summary: ${err.message}</td></tr>`;
     });
   }
 
@@ -1207,7 +1355,6 @@
       const qnsPerSec = data.qnsPerSection || 1;
       const choiceLetters = ["A", "B", "C", "D"];
 
-      // Metadata block at top of Excel sheet
       const rows = [
         ["ASSESSMENT QUESTION BANK EXPORT"],
         ["Token Number:", token],
@@ -1241,14 +1388,14 @@
 
       const ws = XLSX.utils.aoa_to_sheet(rows);
       ws['!cols'] = [
-        { wch: 15 }, // Section
-        { wch: 13 }, // Question No
-        { wch: 48 }, // Question Statement
-        { wch: 24 }, // Option A
-        { wch: 24 }, // Option B
-        { wch: 24 }, // Option C
-        { wch: 24 }, // Option D
-        { wch: 25 }  // Correct Option
+        { wch: 15 },
+        { wch: 13 },
+        { wch: 48 },
+        { wch: 24 },
+        { wch: 24 },
+        { wch: 24 },
+        { wch: 24 },
+        { wch: 25 }
       ];
 
       const wb = XLSX.utils.book_new();
@@ -1305,7 +1452,7 @@
       document.getElementById('guest-drive-url').value = data.driveUrl || "";
 
       document.getElementById('token-mode-indicator').innerText = `Mode: Editing Existing Token (${activeEditingToken})`;
-      document.getElementById('token-mode-indicator').style.color = "var(--primary)";
+      document.getElementById('token-mode-indicator').style.color = "var(--cobalt)";
       document.getElementById('save-token-btn').innerText = "Update Existing Token";
 
       buildGuestQuestionInputs(data.questions);
@@ -1326,7 +1473,7 @@
     document.getElementById('guest-drive-url').value = "";
 
     document.getElementById('token-mode-indicator').innerText = "Mode: Creating New Assessment Token";
-    document.getElementById('token-mode-indicator').style.color = "var(--success)";
+    document.getElementById('token-mode-indicator').style.color = "var(--teal)";
     document.getElementById('save-token-btn').innerText = "Generate & Save Token";
     document.getElementById('token-result-box').style.display = 'none';
     document.getElementById('excel-upload-status').innerText = "";
@@ -1354,14 +1501,14 @@
 
     const ws = XLSX.utils.aoa_to_sheet(rows);
     ws['!cols'] = [
-      { wch: 12 }, // Section
-      { wch: 13 }, // Question No
-      { wch: 45 }, // Question Statement
-      { wch: 22 }, // Option A
-      { wch: 22 }, // Option B
-      { wch: 22 }, // Option C
-      { wch: 22 }, // Option D
-      { wch: 25 }  // Correct Option
+      { wch: 12 },
+      { wch: 13 },
+      { wch: 45 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 25 }
     ];
 
     const wb = XLSX.utils.book_new();
@@ -1387,7 +1534,6 @@
           return;
         }
 
-        // Detect header row automatically (supports both blank template and exported question sheets)
         let headerRowIdx = 0;
         for (let rIdx = 0; rIdx < rows.length; rIdx++) {
           if (rows[rIdx] && String(rows[rIdx][0] || "").trim().toLowerCase() === "section" &&
@@ -1511,9 +1657,9 @@
       let correctVal = existingQ ? (existingQ.correct || 0) : 0;
 
       let card = document.createElement('div');
-      card.className = "panel-box";
+      card.className = "question-card";
       card.innerHTML = `
-        <strong>Section ${secNum} - Question ${qNum}</strong>
+        <strong style="color: var(--navy);">Section ${secNum} — Question ${qNum}</strong>
         <div class="form-group" style="margin-top:10px;">
           <input type="text" class="g-qn-text" value="${qTextVal}" placeholder="Enter Question Statement">
         </div>
@@ -1525,7 +1671,7 @@
           <input type="text" class="g-opt-2" value="${opt2Val}" placeholder="Option C">
           <input type="text" class="g-opt-3" value="${opt3Val}" placeholder="Option D">
         </div>
-        <div class="form-group" style="margin-top:10px;">
+        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
           <label>Correct Choice:</label>
           <select class="g-correct">
             <option value="0" ${correctVal === 0 ? 'selected' : ''}>Option A</option>
@@ -1872,7 +2018,6 @@
     const examName = currentLbMetadata.title || "Assessment";
     const totalParticipants = currentLbMetadata.totalParticipants || 0;
 
-    // Construct Metadata Rows
     const metadataRows = [
       ["FACULTY ASSESSMENT REPORT"],
       ["Faculty Name:", facultyName],
@@ -1881,16 +2026,12 @@
       ["Date of Download:", downloadDate],
       ["Total Participants Count:", totalParticipants],
       ["Token Number:", currentLbToken],
-      [] // Blank spacing row
+      []
     ];
 
-    // Create Sheet from Metadata
     const ws = XLSX.utils.aoa_to_sheet(metadataRows);
-
-    // Append standard leaderboard HTML table starting below metadata
     XLSX.utils.sheet_add_dom(ws, table, { origin: "A9" });
 
-    // Auto-fit Column Widths
     const colWidths = [];
     for (let col in ws) {
       if (col[0] === '!') continue;
